@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.7.3",
+      "includeFiles": "*.php"
+    }
+  },
+  "routes": [
+    { "src": "/", "dest": "/api/index.php" },
+    { "src": "/(index|action|audio)\\.php", "dest": "/api/$1.php" }
+  ]
+}

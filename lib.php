@@ -98,7 +98,10 @@ function mots(string $texte): array
     return $res;
 }
 
-const DOSSIER_AUDIO = __DIR__ . '/cache';
+// Dossier du cache audio : à côté du code si on peut y écrire, sinon dans le dossier temporaire (hébergeurs en lecture seule).
+define('DOSSIER_AUDIO', (is_dir(__DIR__ . '/cache') ? is_writable(__DIR__ . '/cache') : is_writable(__DIR__))
+    ? __DIR__ . '/cache'
+    : sys_get_temp_dir() . '/musee-cache');
 
 function texteLu(array $p): array
 {
